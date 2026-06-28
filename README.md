@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # 🚀 Personal Portfolio
 
 A modern, responsive developer portfolio built with **Next.js** and **Tailwind CSS** to showcase my projects, skills, and experience.
@@ -37,7 +36,7 @@ A modern, responsive developer portfolio built with **Next.js** and **Tailwind C
 Clone the repository:
 
 ```bash
-git clone https://github.com/your-username/portfolio.git
+git clone https://github.com/JOEL-7125/joe-sim.git
 ```
 
 Navigate to the project:
