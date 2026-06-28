@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-ink-50: #f0f0f0;
+  --color-ink-100: #d6d6d6;
+  --color-ink-200: #adadad;
+  --color-ink-300: #858585;
+  --color-ink-400: #5c5c5c;
+  --color-ink-500: #333333;
+  --color-ink-600: #292929;
+  --color-ink-700: #1f1f1f;
+  --color-ink-800: #141414;
+  --color-ink-900: #0a0a0a;
+
+  --color-accent: #7c6cfc;
+  --color-accent-light: #a89dfd;
+  --color-accent-dark: #5847e0;
+
+  --color-teal: #1ecebe;
+  --color-teal-light: #5dddd2;
+  --color-teal-dark: #0da89b;
+
+  --font-sans: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --animate-fade-up: fadeUp 0.6s ease both;
+  --animate-fade-in: fadeIn 0.4s ease both;
+  --animate-blink: blink 1s step-end infinite;
+
+  @keyframes bounce {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes fadeUp {
+    0% {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes blink {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    --accent: #7c6cfc;
+    --teal: #1ecebe;
+  }
+
+  body {
+    background-color: #0a0a0a;
+    color: #d6d6d6;
+    font-family: 'Outfit', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background: #7c6cfc55;
+    color: #fff;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #7c6cfc;
+  }
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #7c6cfc 0%, #1ecebe 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(124, 108, 252, 0.15);
+}
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: #7c6cfc;
+  text-transform: uppercase;
+}
+
+.animate-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animate-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animate-delay-300 {
+  animation-delay: 300ms;
+}
+
+.animate-delay-400 {
+  animation-delay: 400ms;
+}
+
+.animate-delay-500 {
+  animation-delay: 500ms;
+}
