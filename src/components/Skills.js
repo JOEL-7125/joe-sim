@@ -1,34 +1,39 @@
 import { skills } from '../data/portfolio'
+import Reveal from './Reveal.js'
 
 export default function Skills() {
   return (
     <section id="skills" className="py-24 px-6 max-w-6xl mx-auto">
-      <p className="section-label mb-3">02. Skills</p>
-      <h2 className="text-3xl font-semibold text-white mb-12">What I work with</h2>
+      <Reveal>
+        <p className="section-label mb-3">02. Skills</p>
+        <h2 className="text-3xl font-semibold text-white mb-12">What I work with</h2>
+      </Reveal>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {skills.map((group) => (
-          <div
-            key={group.category}
-            className="bg-[#141414] border border-[#1f1f1f] rounded-xl p-6 card-hover"
-          >
-            <div className="flex items-center gap-3 mb-4">
-              <CategoryIcon category={group.category} />
-              <h3 className="text-white font-medium">{group.category}</h3>
+      <Reveal delay={0.2}>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {skills.map((group) => (
+            <div
+              key={group.category}
+              className="bg-[#141414] border border-[#1f1f1f] rounded-xl p-6 card-hover"
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <CategoryIcon category={group.category} />
+                <h3 className="text-white font-medium">{group.category}</h3>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <span
+                    key={item}
+                    className="text-xs font-mono text-teal bg-teal/10 border border-teal/20 px-2.5 py-1 rounded-full"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <span
-                  key={item}
-                  className="text-xs font-mono text-teal bg-teal/10 border border-teal/20 px-2.5 py-1 rounded-full"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      </Reveal>
     </section>
   )
 }

@@ -1,31 +1,33 @@
 'use client'
 import { useState } from 'react'
 import { projects } from '../data/portfolio'
+import Reveal from './Reveal.js'
 
 export default function Projects() {
   const [showAll, setShowAll] = useState(false)
   const featured   = projects.filter((p) => p.featured)
   const additional = projects.filter((p) => !p.featured)
-  const visible    = showAll ? additional : additional.slice(0, 0)
 
   return (
     <section id="projects" className="py-24 px-6 max-w-6xl mx-auto">
-      <p className="section-label mb-3">03. Projects</p>
-      <h2 className="text-3xl font-semibold text-white mb-4">Things I&apos;ve built</h2>
-      <p className="text-ink-400 mb-12 max-w-lg">
-        A selection of projects — from full-stack apps to ML pipelines. Each one taught me something new.
-      </p>
+      <Reveal>
+        <p className="section-label mb-3">03. Projects</p>
+        <h2 className="text-3xl font-semibold text-white mb-4">Things I&apos;ve built</h2>
+        <p className="text-ink-400 mb-12 max-w-lg">
+          A selection of projects — from full-stack apps to ML pipelines. Each one taught me something new.
+        </p>
+      </Reveal>
 
-      {/* Featured grid */}
-      <div className="grid md:grid-cols-3 gap-6 mb-12">
-        {featured.map((project) => (
-          <ProjectCard key={project.title} project={project} featured />
-        ))}
-      </div>
+      <Reveal delay={0.2}>
+        <div className="grid md:grid-cols-3 gap-6 mb-12">
+          {featured.map((project) => (
+            <ProjectCard key={project.title} project={project} featured />
+          ))}
+        </div>
+      </Reveal>
 
-      {/* Additional / other projects */}
       {additional.length > 0 && (
-        <>
+        <Reveal delay={0.3}>
           <div className="flex items-center gap-4 mb-6">
             <div className="flex-1 h-px bg-ink-700" />
             <span className="text-ink-500 text-sm font-mono">Other projects</span>
@@ -37,7 +39,7 @@ export default function Projects() {
               <ProjectCard key={project.title} project={project} />
             ))}
           </div>
-        </>
+        </Reveal>
       )}
     </section>
   )
@@ -48,7 +50,6 @@ function ProjectCard({ project, featured }) {
     <div className={`group bg-ink-800 border border-ink-700 rounded-xl flex flex-col card-hover ${
       featured ? 'p-6' : 'p-5'
     }`}>
-      {/* Top bar */}
       <div className="flex items-center justify-between mb-4">
         <FolderIcon />
         <div className="flex gap-3">
@@ -67,7 +68,6 @@ function ProjectCard({ project, featured }) {
         </div>
       </div>
 
-      {/* Content */}
       <h3 className="text-white font-semibold mb-2 group-hover:text-accent transition-colors">
         {project.title}
       </h3>
@@ -82,7 +82,6 @@ function ProjectCard({ project, featured }) {
         </div>
       )}
 
-      {/* Tags */}
       <div className="flex flex-wrap gap-2 mt-4">
         {project.tags.map((tag) => (
           <span key={tag} className="text-xs font-mono text-ink-400">{tag}</span>
