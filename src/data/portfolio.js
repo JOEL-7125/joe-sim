@@ -9,7 +9,7 @@ projects and writing about what I've learned.`,
   email:      'joel7simon7@email.com',
   location:   'Mumbai, India',
   github:     'https://github.com/JOEL-7125',
-  linkedin:   'https://www.linkedin.com/in/joel-simon-778542379/',
+  linkedin:   'www.linkedin.com/in/joe-sim',
   resumeUrl:  '/resume.pdf',
   avatarInitials: 'JS',
 }

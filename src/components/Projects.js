@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { projects } from '../data/portfolio'
 import Reveal from './Reveal.js'
+import TiltCard from './TiltCard.js'
 
 export default function Projects() {
   const [showAll, setShowAll] = useState(false)
@@ -47,7 +48,7 @@ export default function Projects() {
 
 function ProjectCard({ project, featured }) {
   return (
-    <div className={`group bg-ink-800 border border-ink-700 rounded-xl flex flex-col card-hover ${
+    <TiltCard className={`group bg-ink-800 border border-ink-700 rounded-xl flex flex-col card-hover ${
       featured ? 'p-6' : 'p-5'
     }`}>
       <div className="flex items-center justify-between mb-4">
@@ -87,7 +88,7 @@ function ProjectCard({ project, featured }) {
           <span key={tag} className="text-xs font-mono text-ink-400">{tag}</span>
         ))}
       </div>
-    </div>
+    </TiltCard>
   )
 }
 
