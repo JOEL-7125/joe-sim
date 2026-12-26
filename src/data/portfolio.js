@@ -25,11 +25,11 @@ export const skills = [
   },
   {
     category: 'Backend',
-    items: ['Node.js', 'Express', 'Django', 'REST APIs', 'GraphQL'],
+    items: ['Node.js', 'Express', 'Django', 'REST APIs'],
   },
   {
     category: 'Data & Cloud',
-    items: ['PostgreSQL', 'MongoDB', 'Firebase', 'AWS S3', 'Docker'],
+    items: ['PostgreSQL', 'MongoDB', 'Docker'],
   },
   {
     category: 'Tools',
@@ -47,22 +47,25 @@ export const projects = [
     featured:    false,
     highlight:   '',
   },
+
+  {
+    title:       'Django Todo App',
+    description: 'A simple todo app built with Django and PostgreSQL.',
+    tags:        ['Django', 'PostgreSQL', 'Python'],
+    github:      'https://github.com/JOEL-7125/django-todo',
+    live:        null,
+    featured:    false,
+    highlight:   'Django Todo: auto-login, private tasks, and task completion features.',
+  },
 ]
 
 export const experience = [
-  // {
-  //   role:        'Software Engineering Intern',
-  //   company:     'TechCorp Pvt. Ltd.',
-  //   period:      'May 2024 – Aug 2024',
-  //   description: 'Built REST APIs for a logistics dashboard serving 20k daily users. Reduced average page-load time by 35% through query optimisation and caching strategies.',
-  //   tags:        ['Node.js', 'Redis', 'PostgreSQL'],
-  // }
   {
-    role:        '-',
-    company:     '-',
-    period:      '-',
-    description: '-',
-    tags:        ['-'],
+    role:        'Software Developer',
+    company:     'Cezen Technologies Pvt Ltd',
+    period:      'Aug 2026 - Ongoing',
+    description: 'Worked at a networking company providing hardware and software as a service. Gained experience with Networking, switches, routers, Ubuntu, SSH, NMS, NAC, and IP PBX systems. Developed skills in full-stack development using Node.js, Django, PostgreSQL, and SQL.',
+    tags:        ['Node.js', 'Django', 'PostgreSQL', 'SQL'],
   }
 ]
 
