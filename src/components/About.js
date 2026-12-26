@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { personal, education } from '../data/portfolio'
 import Reveal from './Reveal.js'
 
@@ -6,7 +7,7 @@ export default function About() {
     <section id="about" className="py-24 px-6 max-w-6xl mx-auto">
       <Reveal>
         <p className="section-label mb-3">01. About me</p>
-        <h2 className="text-3xl font-semibold text-white mb-12">Who I am</h2>
+        <h2 className="text-3xl font-semibold text-white mb-12">About Me</h2>
       </Reveal>
 
       <Reveal delay={0.2}>
@@ -31,9 +32,12 @@ export default function About() {
 
             {/* Avatar */}
             <div className="relative w-48 h-48 mx-auto md:mx-0">
-              <img
+              <Image
                 src="/avatar.jpg"
                 alt="Joel Simon"
+                width={384}
+                height={384}
+                sizes="192px"
                 className="w-full h-full object-cover rounded-2xl"
               />
               {/* decorative corner */}

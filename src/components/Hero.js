@@ -3,18 +3,28 @@ import { useEffect, useState } from 'react'
 import { personal } from '../data/portfolio'
 
 const phrases = [
+  'Software Developer.',
   'Full-Stack Developer.',
-  'Problem Solver.',
-  'Open-Source Contributor.',
-  'CS Graduate.',
+  'Backend Developer.',
+  'Technology Enthusiast.',
 ]
 
 export default function Hero() {
   const [phraseIdx, setPhraseIdx] = useState(0)
-  const [displayed, setDisplayed] = useState('')
+  const [displayed, setDisplayed] = useState(phrases[0])
+  const [reduceMotion, setReduceMotion] = useState(false)
   const [deleting, setDeleting] = useState(false)
 
   useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setReduceMotion(media.matches)
+    update()
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [])
+
+  useEffect(() => {
+    if (reduceMotion) return
     const target = phrases[phraseIdx]
     let timeout
 
@@ -30,7 +40,7 @@ export default function Hero() {
     }
 
     return () => clearTimeout(timeout)
-  }, [displayed, deleting, phraseIdx])
+  }, [displayed, deleting, phraseIdx, reduceMotion])
 
   return (
     <section id="hero" className="min-h-screen flex flex-col justify-center px-6 max-w-6xl mx-auto">
@@ -41,38 +51,47 @@ export default function Hero() {
       </div>
 
       <div className="relative z-10">
-        <p className="font-mono text-accent text-sm mb-4 animate-fade-up">
-          Hi, my name is
+        <p className="font-mono text-accent text-sm mb-4">
+          Hi, I&apos;m
         </p>
 
-        <h1 className="text-5xl sm:text-7xl font-semibold text-white mb-3 animate-fade-up animate-delay-100">
+        <h1 className="text-5xl sm:text-7xl font-semibold text-white mb-3">
           {personal.name}.
         </h1>
 
-        <h2 className="text-3xl sm:text-5xl font-semibold text-ink-400 mb-6 animate-fade-up animate-delay-200 min-h-[1.2em]">
-          {"I'm a "}
-          <span className="text-white">
-            {displayed}
-            <span className="text-accent animate-blink">|</span>
+        <h2 className="text-3xl sm:text-5xl font-semibold text-ink-400 mb-6 grid">
+          <span className="sr-only">{personal.title}</span>
+          {/* Reserve space for every phrase at the current viewport width. */}
+          {phrases.map((phrase) => (
+            <span key={phrase} aria-hidden="true" className="invisible col-start-1 row-start-1">
+              {"I'm a "}<span>{phrase}|</span>
+            </span>
+          ))}
+          <span aria-hidden="true" className="col-start-1 row-start-1">
+            {"I'm a "}
+            <span className="text-white">
+              {reduceMotion ? phrases[0] : displayed}
+              <span className="text-accent animate-blink">|</span>
+            </span>
           </span>
         </h2>
 
-        <p className="max-w-xl text-ink-300 text-lg leading-relaxed mb-10 animate-fade-up animate-delay-300">
-          {personal.bio.split('\n')[0]}
+        <p className="max-w-xl text-ink-300 text-lg leading-relaxed mb-10">
+          {personal.tagline}
         </p>
 
         <div className="flex flex-wrap gap-4 animate-fade-up animate-delay-400">
           <a
             href="#projects"
-            className="bg-accent text-white px-6 py-3 rounded font-mono text-sm hover:bg-accent-dark transition-colors"
+            className="bg-accent-cta text-white px-6 py-3 rounded font-mono text-sm hover:bg-accent-dark transition-colors"
           >
-            View my work →
+            Explore my work →
           </a>
           <a
             href="#contact"
             className="border border-ink-600 text-ink-200 px-6 py-3 rounded font-mono text-sm hover:border-accent hover:text-accent transition-colors"
           >
-            Get in touch
+            Contact me
           </a>
         </div>
 
@@ -96,7 +115,7 @@ export default function Hero() {
       {/* Scroll indicator */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 animate-bounce">
         <div className="w-px h-12 bg-gradient-to-b from-transparent to-ink-600" />
-        <span className="font-mono text-xs text-ink-600">scroll</span>
+        <span className="font-mono text-xs text-ink-500">scroll</span>
       </div>
     </section>
   )

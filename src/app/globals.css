@@ -1,19 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
 @import "tailwindcss";
 
 @theme {
   --color-ink-50: #f0f0f0;
   --color-ink-100: #d6d6d6;
   --color-ink-200: #adadad;
-  --color-ink-300: #858585;
-  --color-ink-400: #5c5c5c;
-  --color-ink-500: #333333;
+  --color-ink-300: #a3a3a3;
+  --color-ink-400: #969696;
+  --color-ink-500: #858585;
   --color-ink-600: #292929;
   --color-ink-700: #1f1f1f;
   --color-ink-800: #141414;
   --color-ink-900: #0a0a0a;
 
   --color-accent: #7c6cfc;
+  --color-accent-cta: #6858e6;
   --color-accent-light: #a89dfd;
   --color-accent-dark: #5847e0;
 
@@ -21,7 +21,7 @@
   --color-teal-light: #5dddd2;
   --color-teal-dark: #0da89b;
 
-  --font-sans: 'Outfit', sans-serif;
+  --font-sans: var(--font-outfit), sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   --animate-fade-up: fadeUp 0.6s ease both;
@@ -84,7 +84,7 @@
   body {
     background-color: #0a0a0a;
     color: #d6d6d6;
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-outfit), sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -159,4 +159,16 @@
 
 .animate-delay-500 {
   animation-delay: 500ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-blink,
+  .animate-bounce {
+    animation: none !important;
+  }
 }

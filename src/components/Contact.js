@@ -6,7 +6,7 @@ export default function Contact() {
     <section id="contact" className="py-24 px-6 max-w-6xl mx-auto">
       <Reveal>
         <p className="section-label mb-3">05. Contact</p>
-        <h2 className="text-3xl font-semibold text-white mb-4">Get in touch</h2>
+        <h2 className="text-3xl font-semibold text-white mb-4">Let&apos;s Connect</h2>
       </Reveal>
 
       <Reveal delay={0.2}>
@@ -15,9 +15,7 @@ export default function Contact() {
           {/* Left — text */}
           <div>
             <p className="text-ink-300 leading-relaxed mb-8">
-              I&apos;m currently open to new opportunities — whether it&apos;s a full-time role,
-              internship, or an interesting project to collaborate on. My inbox is always
-              open. Even if you just want to say hi, I&apos;ll do my best to get back to you!
+              I'm open to professional opportunities, meaningful collaborations, and interesting technology projects. Feel free to reach out to discuss potential opportunities or connect over shared technical interests.
             </p>
 
             <div className="space-y-4">
@@ -34,13 +32,13 @@ export default function Contact() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
             </div>
-            <h3 className="text-white font-semibold text-xl mb-2">Say Hello</h3>
+            <h3 className="text-white font-semibold text-xl mb-2">Let&apos;s Collaborate</h3>
             <p className="text-ink-400 text-sm mb-6">
-              Drop me a message and I&apos;ll respond within 24 hours.
+              For professional inquiries and collaborations, feel free to reach out by email.
             </p>
             <a
               href={`mailto:${personal.email}`}
-              className="inline-block bg-accent hover:bg-accent-dark text-white px-8 py-3 rounded-lg font-mono text-sm transition-colors"
+              className="inline-block bg-accent-cta hover:bg-accent-dark text-white px-8 py-3 rounded-lg font-mono text-sm transition-colors"
             >
               Send an email →
             </a>
@@ -63,11 +61,11 @@ function ContactItem({ icon, label, value, href }) {
       <div className="w-10 h-10 rounded-lg bg-ink-700 flex items-center justify-center flex-shrink-0 group-hover:bg-accent/20 transition-colors">
         <IconFor name={icon} />
       </div>
-      <div>
+      <div className="min-w-0 break-words">
         <p className="text-xs text-ink-500 font-mono">{label}</p>
         <p className="text-ink-200 text-sm">{value}</p>
       </div>
-      <svg className="w-4 h-4 text-ink-600 ml-auto group-hover:text-accent transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg className="w-4 h-4 shrink-0 text-ink-600 ml-auto group-hover:text-accent transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
       </svg>
     </a>

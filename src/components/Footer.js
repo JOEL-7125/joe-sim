@@ -8,7 +8,7 @@ export default function Footer() {
           Designed &amp; built by{' '}
           <span className="text-accent">{personal.name}</span>
         </p>
-        <p className="font-mono text-xs text-ink-600">
+        <p className="font-mono text-xs text-ink-500">
           Built with Next.js &amp; Tailwind CSS · {new Date().getFullYear()}
         </p>
       </div>

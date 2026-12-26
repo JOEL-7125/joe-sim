@@ -1,34 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 100 100">
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%"
-                    x2="100%" y2="100%">
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#24272e"/>
       <stop offset="100%" stop-color="#09090d"/>
     </linearGradient>
-
-    <linearGradient id="border" x1="0%" y1="0%"
-                    x2="100%" y2="100%">
+    <linearGradient id="border" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#626771"/>
       <stop offset="100%" stop-color="#24262c"/>
     </linearGradient>
   </defs>
-
-  <rect x="1" y="1"
-        width="98" height="98"
-        rx="18"
-        fill="url(#bg)"
-        stroke="url(#border)"
-        stroke-width="2"/>
-
-  <text x="50" y="71"
-        font-size="65"
-        font-family="monospace"
-        text-anchor="middle"
-        font-weight="bold"
-        fill="#f5f5f5">J</text>
-
+  <rect x="1" y="1" width="98" height="98" rx="18" fill="url(#bg)" stroke="url(#border)" stroke-width="2"/>
+  <text x="50" y="71" font-size="65" font-family="monospace" text-anchor="middle" font-weight="bold" fill="#f5f5f5">J</text>
   <circle cx="77" cy="70" r="6" fill="#f97316"/>
-
 </svg>

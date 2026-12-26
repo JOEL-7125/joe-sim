@@ -32,7 +32,7 @@ export default function Navbar() {
         </a>
 
         {/* Desktop links */}
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden lg:flex items-center gap-8">
           {links.map((l, i) => (
             <li key={l.href}>
               <a
@@ -51,16 +51,18 @@ export default function Navbar() {
           href={personal.resumeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden md:inline-flex items-center gap-2 font-mono text-xs border border-accent text-accent px-4 py-2 rounded hover:bg-accent/10 transition-colors"
+          className="hidden lg:inline-flex items-center gap-2 font-mono text-xs border border-accent text-accent px-4 py-2 rounded hover:bg-accent/10 transition-colors"
         >
           Resume ↗
         </a>
 
         {/* Mobile hamburger */}
         <button
-          className="md:hidden text-ink-300 hover:text-white"
+          className="lg:hidden inline-flex items-center justify-center w-11 h-11 text-ink-300 hover:text-white"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          type="button"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             {menuOpen
@@ -73,7 +75,7 @@ export default function Navbar() {
 
       {/* Mobile drawer */}
       {menuOpen && (
-        <div className="md:hidden bg-ink-800 border-b border-ink-700 px-6 py-4">
+        <div className="lg:hidden bg-ink-800 border-b border-ink-700 px-6 py-4">
           <ul className="flex flex-col gap-4">
             {links.map((l, i) => (
               <li key={l.href}>

@@ -6,7 +6,7 @@ export default function Experience() {
     <section id="experience" className="py-24 px-6 max-w-6xl mx-auto">
       <Reveal>
         <p className="section-label mb-3">04. Experience</p>
-        <h2 className="text-3xl font-semibold text-white mb-12">Where I&apos;ve worked</h2>
+        <h2 className="text-3xl font-semibold text-white mb-12">Professional Experience</h2>
       </Reveal>
 
       <Reveal delay={0.2}>
@@ -28,7 +28,7 @@ export default function Experience() {
                       <h3 className="text-white font-semibold">{job.role}</h3>
                       <p className="text-accent text-sm font-mono">{job.company}</p>
                     </div>
-                    <span className="text-ink-500 text-xs font-mono whitespace-nowrap">{job.period}</span>
+                    <span className="text-ink-500 text-xs font-mono">{job.period}</span>
                   </div>
 
                   <p className="text-ink-300 text-sm leading-relaxed">{job.description}</p>

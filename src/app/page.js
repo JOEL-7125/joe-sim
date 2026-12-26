@@ -11,15 +11,17 @@ import Loader from '../components/Loader'
 export default function Home() {
   return (
     <>
-    <Navbar/>
-    <Loader/>
-    <Hero/>
-    <About/>
-    <Skills/>
-    <Projects/>
-    <Experience/>
-    <Contact/>
-    <Footer/>
+      <Navbar />
+      <Loader />
+      <main>
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Experience />
+        <Contact />
+      </main>
+      <Footer />
     </>
   )
 }

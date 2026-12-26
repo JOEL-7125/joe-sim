@@ -1,129 +1,48 @@
-# 🚀 Personal Portfolio
+# Joel Simon — Personal Portfolio
 
-A modern, responsive developer portfolio built with **Next.js** and **Tailwind CSS** to showcase my projects, skills, and experience.
+A responsive developer portfolio showcasing projects, technical skills and professional experience. Built with Next.js 16, React, Tailwind CSS and Framer Motion.
 
-## ✨ Features
-
-- ⚡ Fast and optimized with Next.js
-- 🎨 Modern and responsive UI
-- 📱 Mobile-first design
-- 🖼️ Smooth animations and transitions
-- 📂 Project showcase
-- 📄 Resume download
-- 📬 Contact section
-
-## 🛠️ Tech Stack
-
-- Next.js
-- React
-- Tailwind CSS
-- Vercel
-
-## 📁 Project Structure
-
-```text
-.
-├── src/
-|    └── app/
-|         ├── data/
-|         └── components/
-├── public/
-└── node modules/
-```
-
-## 🚀 Getting Started
-
-Clone the repository:
+## Getting started
 
 ```bash
 git clone https://github.com/JOEL-7125/joe-sim.git
-```
-
-Navigate to the project:
-
-```bash
-cd portfolio
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start the development server:
-
-```bash
+cd joe-sim
+npm ci
 npm run dev
 ```
 
-Open http://localhost:3000 in your browser.
-
-## 📦 Build for Production
+Open http://localhost:3000. For a production build:
 
 ```bash
 npm run build
 npm start
 ```
 
-## 🎨 Customization
+## Project structure
 
-Update the following to personalize the portfolio:
-
-- Personal information
-- Projects
-- Skills
-- Social links
-- Resume
-- Theme colors
-- Images
-
-## 📬 Contact
-
-If you'd like to collaborate or get in touch, feel free to reach out through the contact section on the website or connect with me on social media.
-
-## 📄 License
-
-This project is open source and available under the MIT License.
-
----
-
-Made with ❤️ using Next.js and Tailwind CSS.
-=======
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
-
-## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```text
+joe-sim/
+├── public/          # Images, favicon and resume (when supplied)
+├── src/
+│   ├── app/         # Pages, layout, global styles and social preview assets
+│   ├── components/  # Portfolio sections and animations
+│   └── data/        # Biography, projects, skills and experience
+├── package.json
+└── README.md
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Customization
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- Update `src/data/portfolio.js` to edit your profile and projects.
+- Place your resume at `public/resume.pdf`.
+- Edit `src/app/globals.css` for theme colours.
+- Replace `src/app/opengraph-image.png` and `src/app/twitter-image.png` to update social previews.
+- Check the deployed site's `og:image` and `twitter:image` metadata use the public domain. If needed, set `metadataBase` in `src/app/layout.js` to your actual HTTPS origin.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
 
-## Learn More
+Import the repository into Vercel or deploy the production Next.js build on a supported host.
 
-To learn more about Next.js, take a look at the following resources:
+## License
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
->>>>>>> 636cd9eed5103ba47f4b22698ec5997ea111bf37
+MIT — see `LICENSE`.
